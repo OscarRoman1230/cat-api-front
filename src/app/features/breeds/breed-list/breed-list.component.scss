@@ -1,0 +1,167 @@
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary-dark);
+}
+
+// ── Selector ──────────────────────────────────────────────────────────────────
+.selector-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  .breed-select { width: 320px; }
+}
+
+.loading-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #666;
+}
+
+// ── Layout del contenido ──────────────────────────────────────────────────────
+.breed-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+
+.carousel-card, .info-card { height: fit-content; }
+
+// ── Carrusel ──────────────────────────────────────────────────────────────────
+.carousel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.carousel-image-container {
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+
+  // Clase activa durante la transición entre imágenes
+  &.transitioning { opacity: 0.5; }
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.carousel-dots { display: flex; gap: 6px; }
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &.active { background: var(--color-primary); }
+}
+
+.carousel-counter { font-size: 0.85rem; color: #666; }
+
+.no-images {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  gap: 0.5rem;
+}
+
+// ── Info de la raza ───────────────────────────────────────────────────────────
+.description { color: #444; line-height: 1.6; margin-bottom: 1rem; }
+
+.section {
+  margin: 1.2rem 0;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--color-primary-dark);
+  }
+}
+
+.chips-container { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.basic-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  .label { font-size: 0.75rem; color: #888; }
+  .value { font-weight: 600; color: var(--color-primary-dark); }
+}
+
+.ratings { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.rating-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rating-label { font-size: 0.85rem; color: #555; min-width: 160px; }
+
+.rating-stars {
+  display: flex;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #ccc;
+
+    &.filled { color: var(--color-primary); }
+  }
+}
+
+// ── Estado vacío ──────────────────────────────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #999;
+
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    display: block;
+    margin: 0 auto 1rem;
+    color: var(--color-primary);
+    opacity: 0.4;
+  }
+}

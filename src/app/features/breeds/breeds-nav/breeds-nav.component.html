@@ -1,0 +1,34 @@
+<nav class="app-nav">
+  <div class="nav-brand">🐱 Cat API</div>
+
+  <div class="nav-links">
+    <a routerLink="/breeds/list"
+       routerLinkActive="active"
+       mat-button>
+      <mat-icon>pets</mat-icon> Razas
+    </a>
+    <a routerLink="/breeds/table"
+       routerLinkActive="active"
+       mat-button>
+      <mat-icon>table_chart</mat-icon> Tabla
+    </a>
+  </div>
+
+  <div class="nav-actions">
+    <ng-container *ngIf="authService.currentUser$ | async as user; else guestTpl">
+      <button mat-button (click)="goToProfile()">
+        <mat-icon>account_circle</mat-icon>
+        {{ user.firstName }}
+      </button>
+      <button mat-button color="warn" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </ng-container>
+
+    <ng-template #guestTpl>
+      <a routerLink="/auth/login" mat-raised-button color="primary">
+        <mat-icon>login</mat-icon> Ingresar
+      </a>
+    </ng-template>
+  </div>
+</nav>

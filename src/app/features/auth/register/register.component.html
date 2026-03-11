@@ -1,0 +1,75 @@
+<div class="auth-container">
+  <mat-card class="auth-card">
+    <mat-card-header>
+      <mat-card-title>🐱 Cat API</mat-card-title>
+      <mat-card-subtitle>Crea tu cuenta</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+        <!-- Nombre y Apellido en fila -->
+        <div class="row-fields">
+          <mat-form-field appearance="outline">
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="firstName" />
+            <mat-error *ngIf="firstName.hasError('required')">Requerido</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Apellido</mat-label>
+            <input matInput formControlName="lastName" />
+            <mat-error *ngIf="lastName.hasError('required')">Requerido</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Username -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre de usuario</mat-label>
+          <input matInput formControlName="username" />
+          <mat-icon matSuffix>person</mat-icon>
+          <mat-error *ngIf="username.hasError('required')">El usuario es requerido</mat-error>
+          <mat-error *ngIf="username.hasError('minlength')">Mínimo 3 caracteres</mat-error>
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" />
+          <mat-icon matSuffix>email</mat-icon>
+          <mat-error *ngIf="email.hasError('required')">El email es requerido</mat-error>
+          <mat-error *ngIf="email.hasError('email')">Email inválido</mat-error>
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" />
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="password.hasError('required')">La contraseña es requerida</mat-error>
+          <mat-error *ngIf="password.hasError('minlength')">Mínimo 6 caracteres</mat-error>
+        </mat-form-field>
+
+        <!-- Error general -->
+        <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <!-- Submit -->
+        <button
+          mat-raised-button color="primary" type="submit"
+          class="full-width submit-btn"
+          [disabled]="registerForm.invalid || isLoading">
+          <mat-spinner diameter="20" *ngIf="isLoading" />
+          <span *ngIf="!isLoading">Crear Cuenta</span>
+        </button>
+
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <span>¿Ya tienes cuenta?</span>
+      <a routerLink="/auth/login" mat-button color="primary">Inicia sesión</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

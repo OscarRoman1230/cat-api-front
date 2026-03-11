@@ -1,0 +1,62 @@
+<app-breeds-nav />
+
+<div class="page-container">
+  <mat-card class="profile-card" *ngIf="user">
+    <mat-card-header>
+      <div class="avatar">
+        <mat-icon>account_circle</mat-icon>
+      </div>
+      <mat-card-title>{{ user.firstName }} {{ user.lastName }}</mat-card-title>
+      <mat-card-subtitle>@{{ user.username }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-divider />
+
+    <mat-card-content>
+      <div class="info-grid">
+        <div class="info-row">
+          <mat-icon>person</mat-icon>
+          <div>
+            <span class="label">Nombre completo</span>
+            <span class="value">{{ user.firstName }} {{ user.lastName }}</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <mat-icon>alternate_email</mat-icon>
+          <div>
+            <span class="label">Usuario</span>
+            <span class="value">{{ user.username }}</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <mat-icon>email</mat-icon>
+          <div>
+            <span class="label">Email</span>
+            <span class="value">{{ user.email }}</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <mat-icon>shield</mat-icon>
+          <div>
+            <span class="label">Estado</span>
+            <span class="value status-active">Activo ✓</span>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <a routerLink="/breeds" mat-raised-button color="primary">
+        <mat-icon>pets</mat-icon>
+        Explorar razas
+      </a>
+      <button mat-stroked-button color="warn" (click)="authService.logout()">
+        <mat-icon>logout</mat-icon>
+        Cerrar sesión
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

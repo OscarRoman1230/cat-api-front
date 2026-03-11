@@ -1,0 +1,158 @@
+<app-breeds-nav/>
+
+<div class="page-container">
+  <h1 class="page-title">Explorar Razas de Gatos</h1>
+
+  <!-- Selector de raza -->
+  <div class="selector-container">
+    <mat-form-field appearance="outline" class="breed-select">
+      <mat-label>Selecciona una raza</mat-label>
+      <mat-select (selectionChange)="onBreedSelected($event.value)"
+                  [disabled]="isLoadingBreeds">
+        @for (breed of breeds; track breed.id) {
+          <mat-option [value]="breed.id">
+            {{ breed.name }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="loading-inline" *ngIf="isLoadingBreeds">
+      <mat-spinner diameter="24"></mat-spinner>
+      <span>Cargando razas...</span>
+    </div>
+  </div>
+
+  <!-- Contenido de la raza seleccionada -->
+  <div class="breed-content" *ngIf="selectedBreed">
+
+    <!-- CARRUSEL -->
+    <mat-card class="carousel-card">
+      <mat-card-header>
+        <mat-card-title>Galería de fotos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+
+        <div class="carousel" *ngIf="images.length > 0; else noImages">
+          <!-- Imagen actual con clase de transición -->
+          <div class="carousel-image-container">
+            <img [src]="images[currentImageIndex].url"
+                 [alt]="selectedBreed.name"
+                 class="carousel-image"
+                 [class.transitioning]="isTransitioning"/>
+          </div>
+
+          <!-- Controles -->
+          <div class="carousel-controls">
+            <button mat-icon-button (click)="prevImage()" [disabled]="images.length <= 1">
+              <mat-icon>chevron_left</mat-icon>
+            </button>
+
+            <!-- Indicadores -->
+            <div class="carousel-dots">
+              <span *ngFor="let img of images; let i = index"
+                    class="dot"
+                    [class.active]="i === currentImageIndex"
+                    (click)="goToImage(i)">
+              </span>
+            </div>
+
+            <button mat-icon-button (click)="nextImage()" [disabled]="images.length <= 1">
+              <mat-icon>chevron_right</mat-icon>
+            </button>
+          </div>
+
+          <div class="carousel-counter">
+            {{ currentImageIndex + 1 }} / {{ images.length }}
+          </div>
+        </div>
+
+        <ng-template #noImages>
+          <div class="no-images">
+            <mat-spinner *ngIf="isLoadingImages" diameter="40"></mat-spinner>
+            <span *ngIf="!isLoadingImages">Sin imágenes disponibles</span>
+          </div>
+        </ng-template>
+
+      </mat-card-content>
+    </mat-card>
+
+    <!-- INFO DE LA RAZA -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>{{ selectedBreed.name }}</mat-card-title>
+        <mat-card-subtitle>{{ selectedBreed.origin }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="description">{{ selectedBreed.description }}</p>
+
+        <!-- Temperamento -->
+        <div class="section">
+          <h3>Temperamento</h3>
+          <div class="chips-container">
+            <mat-chip *ngFor="let trait of getTemperamentList()">{{ trait }}</mat-chip>
+          </div>
+        </div>
+
+        <!-- Datos básicos -->
+        <div class="section basic-info">
+          <div class="info-item">
+            <span class="label">Esperanza de vida</span>
+            <span class="value">{{ selectedBreed.lifeSpan }} años</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Peso</span>
+            <span class="value">{{ selectedBreed.weight.metric }} kg</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Interior</span>
+            <span class="value">{{ selectedBreed.indoor ? 'Sí' : 'No' }}</span>
+          </div>
+        </div>
+
+        <!-- Ratings -->
+        <div class="section">
+          <h3>Características</h3>
+          <div class="ratings">
+            <div class="rating-item" *ngFor="let item of [
+              { label: 'Adaptabilidad',      value: selectedBreed.adaptability },
+              { label: 'Afecto',             value: selectedBreed.affectionLevel },
+              { label: 'Amigable con niños', value: selectedBreed.childFriendly },
+              { label: 'Amigable con perros',value: selectedBreed.dogFriendly },
+              { label: 'Energía',            value: selectedBreed.energyLevel },
+              { label: 'Inteligencia',       value: selectedBreed.intelligence }
+            ]">
+              <span class="rating-label">{{ item.label }}</span>
+              <div class="rating-stars">
+                <mat-icon *ngFor="let star of getRatingArray(item.value)"
+                          [class.filled]="star === 1">
+                  {{ star === 1 ? 'star' : 'star_border' }}
+                </mat-icon>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wikipedia -->
+        @if (selectedBreed.wikipediaUrl) {
+          <a
+            [href]="selectedBreed.wikipediaUrl"
+            target="_blank"
+            mat-stroked-button
+            color="primary">
+            <mat-icon>open_in_new</mat-icon>
+            Ver en Wikipedia
+          </a>
+        }
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+
+  <!-- Estado vacío -->
+  <div class="empty-state" *ngIf="!selectedBreed && !isLoadingBreeds">
+    <mat-icon>pets</mat-icon>
+    <p>Selecciona una raza para ver su información y fotos</p>
+  </div>
+</div>

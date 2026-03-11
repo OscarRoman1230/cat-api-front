@@ -1,0 +1,49 @@
+.app-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 64px;
+  background: linear-gradient(135deg, #880e4f 0%, #4a148c 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(136, 14, 79, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+
+  a {
+    color: rgba(255,255,255,0.75);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+    border-radius: 4px;
+    padding: 0 8px;
+
+    &.active {
+      color: white;
+      background: rgba(255,255,255,0.15);
+    }
+
+    &:hover { color: white; }
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  button, a { color: rgba(255,255,255,0.9); }
+}

@@ -1,1 +1,56 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #fafafa;
+}
+
+// Variables del tema Magenta/Violet reutilizables en toda la app
+:root {
+  --color-primary:      #e91e63;
+  --color-primary-dark: #880e4f;
+  --color-accent:       #9c27b0;
+  --color-accent-dark:  #4a148c;
+  --color-bg:           #fafafa;
+  --color-surface:      #ffffff;
+  --color-text:         #212121;
+  --color-text-secondary: #757575;
+}
+
+// ── Fix: panel del mat-select transparente (Angular Material MDC) ─────────────
+.mat-mdc-select-panel,
+.mdc-menu-surface,
+.mat-mdc-autocomplete-panel {
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+  border-radius: 4px !important;
+}
+
+// Fix: opciones del select con fondo correcto
+.mat-mdc-option {
+  background-color: #ffffff !important;
+
+  &:hover,
+  &:focus {
+    background-color: #fce4ec !important; // magenta muy claro al hover
+  }
+
+  &.mdc-list-item--selected {
+    background-color: #f8bbd0 !important; // magenta claro para la opción seleccionada
+    color: var(--color-primary-dark) !important;
+  }
+}
+
+// Fix: altura máxima del panel para que no tape el contenido
+.mat-mdc-select-panel {
+  max-height: 250px !important;
+}
+
+// Alternativa más limpia usando tokens MDC
+:root {
+  --mdc-menu-container-color: #ffffff;
+  --mat-option-selected-state-label-text-color: #880e4f;
+  --mat-option-hover-state-layer-color: #fce4ec;
+}
